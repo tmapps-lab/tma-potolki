@@ -1,0 +1,863 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ТМА Потолки — мини‑витрина</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #0f766e;
+  --primary-2: #0ea5a0;
+  --accent: #f59e0b;
+  --shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Arial", sans-serif;
+  background: radial-gradient(1200px 800px at 10% -10%, #d7f5f0 0%, transparent 50%),
+              radial-gradient(800px 600px at 110% 20%, #ffe7c2 0%, transparent 55%),
+              var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 84px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(246, 247, 251, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.topbar .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.trust-pill {
+  font-size: 12px;
+  padding: 6px 10px;
+  background: #e6fffb;
+  border: 1px solid #99f6e4;
+  color: #0f766e;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.section {
+  padding: 16px;
+  display: none;
+  animation: fadeSlide 320ms ease;
+}
+.section.active { display: block; }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0f766e 0%, #14b8a6 60%, #5eead4 100%);
+  color: #ecfeff;
+  padding: 20px;
+  border-radius: 24px;
+  box-shadow: 0 12px 28px rgba(15, 118, 110, 0.25);
+}
+
+.hero h1 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.hero p {
+  margin: 0 0 14px;
+  color: #dcfdfb;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn.primary {
+  background: #111827;
+  color: #fff;
+}
+
+.btn.secondary {
+  background: #ecfeff;
+  color: #0f766e;
+}
+
+.btn.accent {
+  background: var(--accent);
+  color: #111827;
+}
+
+.btn.ghost {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+}
+
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+.pill {
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.placeholder {
+  height: 120px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #cbd5f5 0%, #d1fae5 50%, #fde68a 100%);
+  display: flex;
+  align-items: end;
+  justify-content: start;
+  padding: 10px;
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.muted { color: var(--muted); font-size: 13px; }
+
+.accordion {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+.accordion-item { background: #fff; }
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  border-top: 1px solid #e5e7eb;
+}
+.accordion-item:first-child .accordion-header { border-top: 0; }
+
+.accordion-content {
+  display: none;
+  padding: 0 14px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sticky-cta {
+  position: sticky;
+  bottom: 84px;
+  z-index: 5;
+  background: #111827;
+  color: #fff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: center;
+  z-index: 30;
+}
+
+.tabbar .inner {
+  width: 100%;
+  max-width: 480px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.tab {
+  padding: 10px 8px 12px;
+  text-align: center;
+  font-size: 11px;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.chip.active {
+  background: #ecfeff;
+  border-color: #99f6e4;
+  color: #0f766e;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal.active { display: flex; }
+
+.modal-card {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.close {
+  border: 0;
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.form-row { display: grid; gap: 10px; }
+
+.notice {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.timer {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.success {
+  background: #ecfeff;
+  border: 1px solid #99f6e4;
+  color: #0f766e;
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+}
+
+.subtle {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.radio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.radio-btn {
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.radio-btn.active {
+  border-color: #0f766e;
+  background: #ecfeff;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.fade {
+  transition: opacity 200ms ease;
+}
+</style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="row">
+        <div class="brand">ТМА Потолки</div>
+        <div class="trust-pill">Проверенный подрядчик · 4.9</div>
+      </div>
+    </div>
+
+    <section id="home" class="section active">
+      <div class="stack">
+        <div class="hero">
+          <h1>Потолки, которые делают интерьер дороже за один день</h1>
+          <p>Идеально ровно, без запаха, с гарантией 10 лет и оплатой после замера.</p>
+          <div class="stack">
+            <button class="btn primary" data-tab="calc">Подобрать потолок за 1 минуту</button>
+            <button class="btn secondary" data-tab="measure">Записаться на бесплатный замер</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Почему нам доверяют</div>
+          <div class="grid cols-2">
+            <div class="pill">Монтаж за 1 день<br><span class="muted">без пыли и запаха</span></div>
+            <div class="pill">Договор и чек<br><span class="muted">работаем официально</span></div>
+            <div class="pill">Гарантия 10 лет<br><span class="muted">на полотно и работы</span></div>
+            <div class="pill">Оплата после замера<br><span class="muted">без предоплат</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Топ-кейсы недели</div>
+          <div class="grid">
+            <div class="card">
+              <div class="placeholder">Кухня · матовый</div>
+              <div style="margin-top:10px; font-weight:600;">Теплая кухня с нишей</div>
+              <div class="muted">Скрытый карниз + подсветка, монтаж 5 часов.</div>
+            </div>
+            <div class="card">
+              <div class="placeholder">Ванная · сатин</div>
+              <div style="margin-top:10px; font-weight:600;">Ванная без конденсата</div>
+              <div class="muted">Сатиновое полотно, защита от влаги.</div>
+            </div>
+            <div class="card">
+              <div class="placeholder">Гостиная · трек</div>
+              <div style="margin-top:10px; font-weight:600;">Гостиная с треками</div>
+              <div class="muted">Два контура света, идеально ровно.</div>
+            </div>
+          </div>
+          <button class="btn ghost" data-tab="cases" style="margin-top:12px; width:100%;">Смотреть все кейсы</button>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Отзывы</div>
+          <div class="stack">
+            <div class="pill">«Поставили потолок за день, всё чисто. Не ожидали такого аккуратного монтажа!» — Марина, ЖК Теплый</div>
+            <div class="pill">«Отличный трековый свет, мастер всё объяснил. Цена совпала со сметой.» — Илья, центр</div>
+            <div class="pill">«Понравилось, что оплата после замера. Рекомендую.» — Светлана, Новая Рига</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">FAQ: частые вопросы</div>
+          <div class="accordion" id="faq">
+            <div class="accordion-item">
+              <div class="accordion-header">Сколько времени занимает монтаж?<span>+</span></div>
+              <div class="accordion-content">Обычно 3–6 часов на комнату. Если сложный свет — до 1 дня.</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Есть ли запах после установки?<span>+</span></div>
+              <div class="accordion-content">Нет, мы используем сертифицированные полотна без запаха.</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Можно ли установить трековый свет?<span>+</span></div>
+              <div class="accordion-content">Да, подбираем треки под стиль и проектируем схему заранее.</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Нужна ли подготовка комнаты?<span>+</span></div>
+              <div class="accordion-content">Минимальная. Укроем мебель, подвинем крупные предметы.</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Какая гарантия на работы?<span>+</span></div>
+              <div class="accordion-content">10 лет на полотно и крепление, плюс сервисное сопровождение.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <div>
+            <div style="font-weight:700;">Акция: скидка 10% на замер</div>
+            <div class="subtle">Действует в течение 48 часов</div>
+          </div>
+          <div class="timer" id="timer-home">47:59:59</div>
+        </div>
+
+        <div class="sticky-cta">
+          <div>
+            <div style="font-weight:700;">Получить точную смету в чате</div>
+            <div class="subtle">Ответим за 5 минут</div>
+          </div>
+          <button class="btn accent" data-tab="measure">Написать</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="section">
+      <div class="stack">
+        <div class="section-title">Кейсы и идеи</div>
+        <div class="chips" id="case-chips">
+          <div class="chip active" data-filter="all">Все</div>
+          <div class="chip" data-filter="kitchen">Кухня</div>
+          <div class="chip" data-filter="bath">Ванная</div>
+          <div class="chip" data-filter="living">Гостиная</div>
+          <div class="chip" data-filter="track">Трек-свет</div>
+          <div class="chip" data-filter="niche">Ниша</div>
+          <div class="chip" data-filter="premium">Премиум</div>
+        </div>
+
+        <div class="grid" id="case-grid">
+          <div class="card case" data-tags="kitchen niche">
+            <div class="placeholder">Кейс 01 · кухня</div>
+            <div style="margin-top:10px; font-weight:600;">Кухня с нишей и подсветкой</div>
+            <div class="muted">Скрытый карниз, теплый свет, быстрая установка.</div>
+            <div class="tags"><span class="tag">матовый</span><span class="tag">ниша</span></div>
+            <button class="btn primary" data-modal="case">Хочу так же</button>
+          </div>
+          <div class="card case" data-tags="bath premium">
+            <div class="placeholder">Кейс 02 · ванная</div>
+            <div style="margin-top:10px; font-weight:600;">Премиум ванная с сатином</div>
+            <div class="muted">Влагостойкое полотно, точечные светильники.</div>
+            <div class="tags"><span class="tag">сатин</span><span class="tag">премиум</span></div>
+            <button class="btn primary" data-modal="case">Хочу так же</button>
+          </div>
+          <div class="card case" data-tags="living track">
+            <div class="placeholder">Кейс 03 · гостиная</div>
+            <div style="margin-top:10px; font-weight:600;">Гостиная с трек-системой</div>
+            <div class="muted">Зонирование света, два контура.</div>
+            <div class="tags"><span class="tag">трек</span><span class="tag">глянец</span></div>
+            <button class="btn primary" data-modal="case">Хочу так же</button>
+          </div>
+          <div class="card case" data-tags="kitchen premium">
+            <div class="placeholder">Кейс 04 · кухня</div>
+            <div style="margin-top:10px; font-weight:600;">Кухня-студия с парящим</div>
+            <div class="muted">Парящий потолок с мягким контуром.</div>
+            <div class="tags"><span class="tag">парящий</span><span class="tag">премиум</span></div>
+            <button class="btn primary" data-modal="case">Хочу так же</button>
+          </div>
+          <div class="card case" data-tags="living niche">
+            <div class="placeholder">Кейс 05 · гостиная</div>
+            <div style="margin-top:10px; font-weight:600;">Ниша для штор</div>
+            <div class="muted">Скрытый карниз, ровные линии.</div>
+            <div class="tags"><span class="tag">ниша</span><span class="tag">матовый</span></div>
+            <button class="btn primary" data-modal="case">Хочу так же</button>
+          </div>
+          <div class="card case" data-tags="bath track">
+            <div class="placeholder">Кейс 06 · ванная</div>
+            <div style="margin-top:10px; font-weight:600;">Ванная с треками</div>
+            <div class="muted">Компактная трек-система, яркий свет.</div>
+            <div class="tags"><span class="tag">трек</span><span class="tag">сатин</span></div>
+            <button class="btn primary" data-modal="case">Хочу так же</button>
+          </div>
+          <div class="card case" data-tags="kitchen">
+            <div class="placeholder">Кейс 07 · кухня</div>
+            <div style="margin-top:10px; font-weight:600;">Классическая кухня</div>
+            <div class="muted">Матовый потолок и точечные споты.</div>
+            <div class="tags"><span class="tag">матовый</span><span class="tag">споты</span></div>
+            <button class="btn primary" data-modal="case">Хочу так же</button>
+          </div>
+          <div class="card case" data-tags="premium">
+            <div class="placeholder">Кейс 08 · премиум</div>
+            <div style="margin-top:10px; font-weight:600;">Двухуровневый потолок</div>
+            <div class="muted">Комбинация полотен и скрытая подсветка.</div>
+            <div class="tags"><span class="tag">премиум</span><span class="tag">глянец</span></div>
+            <button class="btn primary" data-modal="case">Хочу так же</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc" class="section">
+      <div class="stack">
+        <div class="card">
+          <div class="section-title">Подбор за 1 минуту</div>
+          <div class="subtle">Ответьте на 4 шага и получите рекомендацию.</div>
+          <div style="margin-top:12px;" class="stack">
+            <div>
+              <div class="muted">1) Тип объекта</div>
+              <div class="radio-grid" data-step="type">
+                <div class="radio-btn active">Квартира</div>
+                <div class="radio-btn">Дом</div>
+                <div class="radio-btn">Коммерция</div>
+              </div>
+            </div>
+            <div>
+              <div class="muted">2) Комната</div>
+              <div class="radio-grid" data-step="room">
+                <div class="radio-btn active">Кухня</div>
+                <div class="radio-btn">Ванная</div>
+                <div class="radio-btn">Гостиная</div>
+                <div class="radio-btn">Спальня</div>
+                <div class="radio-btn">Коридор</div>
+              </div>
+            </div>
+            <div>
+              <div class="muted">3) Приоритет</div>
+              <div class="radio-grid" data-step="priority">
+                <div class="radio-btn">Эконом</div>
+                <div class="radio-btn active">Баланс</div>
+                <div class="radio-btn">Премиум</div>
+              </div>
+            </div>
+            <div>
+              <div class="muted">4) Освещение</div>
+              <div class="radio-grid" data-step="light">
+                <div class="radio-btn active">Люстра</div>
+                <div class="radio-btn">Споты</div>
+                <div class="radio-btn">Трек</div>
+                <div class="radio-btn">Без изменений</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:12px;" class="card" id="quiz-result">
+            <div style="font-weight:700;">Рекомендация</div>
+            <div class="muted" id="quiz-text">Матовый потолок с базовой подготовкой и нейтральным светом.</div>
+            <div style="margin-top:8px; font-weight:700;" id="quiz-price">Ориентир: 22 000 – 28 000 ₽</div>
+            <button class="btn primary" style="margin-top:10px; width:100%;" data-tab="measure">Получить точный расчет</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Калькулятор цены</div>
+          <div class="form-row">
+            <label>Площадь (м²)
+              <input type="range" min="8" max="80" value="18" id="area" />
+              <div class="muted">Выбрано: <span id="area-val">18</span> м²</div>
+            </label>
+            <label>Тип полотна
+              <select class="input" id="fabric">
+                <option value="mat">Матовый</option>
+                <option value="satin">Сатин</option>
+                <option value="gloss">Глянец</option>
+                <option value="cloth">Ткань</option>
+              </select>
+            </label>
+            <label>Кол-во светильников
+              <input class="input" type="number" id="lights" value="6" min="0" max="30" />
+            </label>
+            <div>
+              <div class="muted">Доп. опции</div>
+              <label><input type="checkbox" id="opt-niche" /> Ниша</label><br />
+              <label><input type="checkbox" id="opt-float" /> Парящий</label><br />
+              <label><input type="checkbox" id="opt-cornice" /> Скрытый карниз</label>
+            </div>
+            <button class="btn primary" id="calc-btn">Рассчитать</button>
+            <div class="card" id="calc-result" style="display:none;">
+              <div style="font-weight:700;">Примерная стоимость:</div>
+              <div style="font-size:18px; font-weight:700;" id="calc-price">—</div>
+              <div class="subtle">Точно после замера</div>
+              <button class="btn accent" style="margin-top:10px; width:100%;" data-tab="measure">Записаться на замер со скидкой 10% (48 часов)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="measure" class="section">
+      <div class="stack">
+        <div class="card">
+          <div class="section-title">Замер бесплатно, занимает 20–30 минут</div>
+          <div class="muted">Приезжаем в удобное время, показываем образцы и делаем точную смету.</div>
+        </div>
+
+        <div class="notice">
+          <div>
+            <div style="font-weight:700;">Акция: замер со скидкой 10%</div>
+            <div class="subtle">Срок действия 48 часов</div>
+          </div>
+          <div class="timer" id="timer-measure">47:59:59</div>
+        </div>
+
+        <div class="card" id="measure-form">
+          <div class="section-title">Оставить заявку</div>
+          <div class="form-row">
+            <input class="input" type="text" placeholder="Имя" />
+            <input class="input" type="tel" placeholder="Телефон" />
+            <input class="input" type="text" placeholder="Район/город" />
+            <select class="input">
+              <option>Утро (9:00–12:00)</option>
+              <option>День (12:00–16:00)</option>
+              <option>Вечер (16:00–20:00)</option>
+            </select>
+            <textarea class="input" rows="3" placeholder="Комментарий"></textarea>
+            <label><input type="checkbox" /> Можно написать в Telegram</label>
+            <button class="btn primary" id="submit">Отправить заявку</button>
+          </div>
+          <div class="subtle" style="margin-top:8px;">Мы работаем по договору и отправим подтверждение в течение 10 минут.</div>
+        </div>
+
+        <div class="success" id="measure-success" style="display:none;">
+          <div style="font-size:18px; font-weight:700;">Заявка принята ✅</div>
+          <div class="subtle" style="margin:8px 0 12px;">Менеджер свяжется с вами и подтвердит время.</div>
+          <div class="stack">
+            <a class="btn primary" href="https://t.me/username" target="_blank">Написать менеджеру</a>
+            <button class="btn ghost" data-tab="home">Вернуться на главную</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Микро‑триггеры доверия</div>
+          <div class="grid cols-2">
+            <div class="pill">Работаем по договору</div>
+            <div class="pill">Оплата после замера</div>
+            <div class="pill">Гарантия 10 лет</div>
+            <div class="pill">Материалы без запаха</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tabbar">
+    <div class="inner">
+      <div class="tab active" data-tab="home">Главная</div>
+      <div class="tab" data-tab="cases">Кейсы</div>
+      <div class="tab" data-tab="calc">Подбор</div>
+      <div class="tab" data-tab="measure">Замер</div>
+    </div>
+  </div>
+
+  <div class="modal" id="case-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-weight:700;">Разбор кейса</div>
+        <button class="close" id="close-modal">Закрыть</button>
+      </div>
+      <div class="stack" style="margin-top:10px;">
+        <div class="pill"><strong>Было:</strong> старый потолок с неровностями и слабым светом.</div>
+        <div class="pill"><strong>Стало:</strong> ровное полотно, скрытый карниз, свет в двух сценариях.</div>
+        <div class="pill"><strong>Сроки:</strong> 1 день, без пыли и запаха.</div>
+        <div class="pill"><strong>Ориентир цены:</strong> 28 000 – 42 000 ₽</div>
+        <button class="btn primary" data-tab="measure">Записаться на замер</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const sections = document.querySelectorAll('.section');
+
+function activateTab(id) {
+  tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  sections.forEach(s => s.classList.toggle('active', s.id === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+[...document.querySelectorAll('[data-tab]')].forEach(el => {
+  el.addEventListener('click', () => activateTab(el.dataset.tab));
+});
+
+// FAQ accordion
+const faq = document.getElementById('faq');
+faq.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const content = header.nextElementSibling;
+    const expanded = content.style.display === 'block';
+    faq.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+    faq.querySelectorAll('.accordion-header span').forEach(s => s.textContent = '+');
+    if (!expanded) {
+      content.style.display = 'block';
+      header.querySelector('span').textContent = '–';
+    }
+  });
+});
+
+// Timer 48h (mock)
+function startTimer(el) {
+  let remaining = 48 * 60 * 60 - 1;
+  setInterval(() => {
+    const h = String(Math.floor(remaining / 3600)).padStart(2, '0');
+    const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    el.textContent = `${h}:${m}:${s}`;
+    remaining = remaining > 0 ? remaining - 1 : 48 * 60 * 60;
+  }, 1000);
+}
+startTimer(document.getElementById('timer-home'));
+startTimer(document.getElementById('timer-measure'));
+
+// Case filters
+const chips = document.querySelectorAll('.chip');
+const cases = document.querySelectorAll('.case');
+chips.forEach(chip => chip.addEventListener('click', () => {
+  chips.forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  const filter = chip.dataset.filter;
+  cases.forEach(card => {
+    const tags = card.dataset.tags;
+    card.style.display = (filter === 'all' || tags.includes(filter)) ? 'block' : 'none';
+  });
+}));
+
+// Modal
+const modal = document.getElementById('case-modal');
+[...document.querySelectorAll('[data-modal="case"]')].forEach(btn => {
+  btn.addEventListener('click', () => modal.classList.add('active'));
+});
+document.getElementById('close-modal').addEventListener('click', () => modal.classList.remove('active'));
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+
+// Quiz
+function pickActive(container) {
+  return container.querySelector('.radio-btn.active')?.textContent || '';
+}
+function updateQuiz() {
+  const type = pickActive(document.querySelector('[data-step="type"]'));
+  const room = pickActive(document.querySelector('[data-step="room"]'));
+  const priority = pickActive(document.querySelector('[data-step="priority"]'));
+  const light = pickActive(document.querySelector('[data-step="light"]'));
+
+  let base = 18000;
+  if (priority === 'Премиум') base += 12000;
+  if (priority === 'Эконом') base -= 4000;
+  if (light === 'Трек') base += 6000;
+  if (room === 'Ванная') base += 2000;
+  if (type === 'Коммерция') base += 8000;
+
+  const min = base;
+  const max = base + 6000;
+  document.getElementById('quiz-text').textContent = `${room} · ${priority.toLowerCase()} · освещение: ${light.toLowerCase()}. Рекомендуем матовый или сатиновый вариант.`;
+  document.getElementById('quiz-price').textContent = `Ориентир: ${min.toLocaleString('ru-RU')} – ${max.toLocaleString('ru-RU')} ₽`;
+}
+
+[...document.querySelectorAll('.radio-grid')].forEach(grid => {
+  grid.addEventListener('click', (e) => {
+    if (!e.target.classList.contains('radio-btn')) return;
+    grid.querySelectorAll('.radio-btn').forEach(btn => btn.classList.remove('active'));
+    e.target.classList.add('active');
+    updateQuiz();
+  });
+});
+updateQuiz();
+
+// Calculator
+const area = document.getElementById('area');
+const areaVal = document.getElementById('area-val');
+area.addEventListener('input', () => areaVal.textContent = area.value);
+
+const calcBtn = document.getElementById('calc-btn');
+calcBtn.addEventListener('click', () => {
+  const m2 = parseInt(area.value, 10);
+  const fabric = document.getElementById('fabric').value;
+  const lights = parseInt(document.getElementById('lights').value || '0', 10);
+
+  let pricePer = 850;
+  if (fabric === 'satin') pricePer = 980;
+  if (fabric === 'gloss') pricePer = 1050;
+  if (fabric === 'cloth') pricePer = 1400;
+
+  let total = m2 * pricePer + lights * 450;
+  if (document.getElementById('opt-niche').checked) total += 3500;
+  if (document.getElementById('opt-float').checked) total += 4800;
+  if (document.getElementById('opt-cornice').checked) total += 3000;
+
+  const min = Math.round(total * 0.95);
+  const max = Math.round(total * 1.15);
+
+  document.getElementById('calc-result').style.display = 'block';
+  document.getElementById('calc-price').textContent = `${min.toLocaleString('ru-RU')} – ${max.toLocaleString('ru-RU')} ₽`;
+});
+
+// Measure form success
+const submitBtn = document.getElementById('submit');
+submitBtn.addEventListener('click', () => {
+  document.getElementById('measure-form').style.display = 'none';
+  document.getElementById('measure-success').style.display = 'block';
+});
+</script>
+</body>
+</html>
